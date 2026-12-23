@@ -1,67 +1,141 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://oinntzmbuwhmqnyorhhy.supabase.co; base-uri 'none'; form-action 'none'">
-<title>IQ Zoo</title>
-<meta name="description" content="One golden ball, many cups. Can you follow it?">
-<link rel="canonical" href="https://iqzoo.github.io/">
-<meta property="og:title" content="IQ Zoo">
-<meta property="og:description" content="One golden ball, many cups. Can you follow it?">
-<meta property="og:url" content="https://iqzoo.github.io/">
-<meta property="og:image" content="https://iqzoo.github.io/img/share.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dyz-med-paper-skills - 面向中国医生与医学研究生的医学论文写作 Agent Skills</title>
+<meta name="description" content="dyz-med-paper-skills 是面向中国医生与医学研究生的医学论文写作 Agent Skills，32 个技能覆盖 PubMed 文献检索、统计分析、中英写作、选刊投稿与审稿修回，适用于 Claude Code 与 Codex。">
+<meta name="keywords" content="医学论文写作, PubMed 文献检索, 统计分析, 中英写作, 选刊投稿, 审稿修回, Claude Code, Codex, agent skills, meta analysis, systematic review, clinical research, medical writing, academic writing">
+<meta name="author" content="dyz-med-paper-skills">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/ravi-sharma-rs/dyz-med-paper-skills">
+<meta property="og:type" content="website">
+<meta property="og:title" content="dyz-med-paper-skills - 医学论文写作 Agent Skills">
+<meta property="og:description" content="32 个技能覆盖 PubMed 文献检索、统计分析、中英写作、选刊投稿与审稿修回，适用于 Claude Code 与 Codex。">
+<meta property="og:url" content="https://github.com/ravi-sharma-rs/dyz-med-paper-skills">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#040b24">
-<link rel="icon" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="js/main.js"></script>
+<meta name="twitter:title" content="dyz-med-paper-skills - 医学论文写作 Agent Skills">
+<meta name="twitter:description" content="面向中国医生与医学研究生的医学论文写作 Agent Skills，32 个技能覆盖完整写作流程。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "dyz-med-paper-skills",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Windows",
+  "description": "面向中国医生与医学研究生的医学论文写作 Agent Skills：32 个技能覆盖 PubMed 文献检索、统计分析、中英写作、选刊投稿与审稿修回，适用于 Claude Code、Codex。",
+  "url": "https://github.com/ravi-sharma-rs/dyz-med-paper-skills",
+  "inLanguage": "zh-CN",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
 </head>
-<body class="home">
-<canvas id="room" aria-hidden="true"></canvas>
-<canvas id="sparks" aria-hidden="true"></canvas>
-<canvas id="stage" aria-hidden="true"></canvas>
-<main>
-  <h1 id="name">IQ ZOO</h1>
-  <div id="stores">
-    <a class="store ios" href="#soon" data-ev="app_ios">
-      <svg viewBox="0 0 24 24"><path d="M7 1.5h10A2.5 2.5 0 0 1 19.5 4v16a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 20V4A2.5 2.5 0 0 1 7 1.5Zm0 2a.5.5 0 0 0-.5.5v16c0 .28.22.5.5.5h10a.5.5 0 0 0 .5-.5V4a.5.5 0 0 0-.5-.5h-2.2a.8.8 0 0 1-.8.8h-4a.8.8 0 0 1-.8-.8H7Z"/></svg>
-      <span><small data-t="apple">Download on the</small>App Store</span>
-    </a>
-    <a class="store android" href="#soon" data-ev="app_android">
-      <svg viewBox="0 0 24 24"><path fill="#00d2ff" d="M4.2 2.1c-.3.3-.4.7-.4 1.2v17.4c0 .5.1.9.4 1.2L14 12Z"/><path fill="#ffce00" d="m17.4 8.7 3.2 1.8c1.2.7 1.2 2.3 0 3l-3.2 1.8L14 12Z"/><path fill="#00e676" d="M4.2 2.1C4.7 1.6 5.4 1.6 6.200 2l11.200 6.700L14 12Z"/><path fill="#ff3a44" d="M4.2 21.900c.5.5 1.200.5 2 .1l11.200-6.700L14 12Z"/></svg>
-      <span><small data-t="google">Get it on</small>Google Play</span>
-    </a>
-  </div>
-</main>
-<footer>
-  <nav class="social">
-      <a href="https://www.instagram.com/iqzoo.app/" data-ev="ig_link" aria-label="Instagram"><svg><use href="img/social.svg#ig"/></svg></a>
-      <a href="https://www.tiktok.com/@iqzoo1" data-ev="tt_link" aria-label="TikTok"><svg><use href="img/social.svg#tt"/></svg></a>
-      <a href="https://www.youtube.com/channel/UCyHl0quLF5jay1qt6FkR9hg" data-ev="yt_link" aria-label="YouTube"><svg><use href="img/social.svg#yt"/></svg></a>
-      <a href="https://www.facebook.com/1442559848949743" data-ev="fb_link" aria-label="Facebook"><svg><use href="img/social.svg#fb"/></svg></a>
-  </nav>
-  <nav class="legal">
-    <a href="help.html" data-t="help">Questions</a>
-    <a href="feedback.html" data-t="feedback">Feedback</a>
-    <a href="imprint.html" data-t="imprint">Imprint</a>
-    <a href="privacy.html" data-t="privacy">Privacy</a>
-    <select id="language" data-label="language" aria-label="Language"></select>
-  </nav>
-</footer>
-<dialog id="soon" aria-labelledby="soon-title">
-  <h2 id="soon-title" data-t="soon">Coming soon</h2>
-  <p data-t="follow">Follow us</p>
-  <nav class="social">
-      <a href="https://www.instagram.com/iqzoo.app/" data-ev="ig_link" aria-label="Instagram"><svg><use href="img/social.svg#ig"/></svg></a>
-      <a href="https://www.tiktok.com/@iqzoo1" data-ev="tt_link" aria-label="TikTok"><svg><use href="img/social.svg#tt"/></svg></a>
-      <a href="https://www.youtube.com/channel/UCyHl0quLF5jay1qt6FkR9hg" data-ev="yt_link" aria-label="YouTube"><svg><use href="img/social.svg#yt"/></svg></a>
-      <a href="https://www.facebook.com/1442559848949743" data-ev="fb_link" aria-label="Facebook"><svg><use href="img/social.svg#fb"/></svg></a>
-  </nav>
-  <button type="button" data-t="close">Close</button>
-</dialog>
-<p id="note" role="status" hidden></p>
+<body style="margin:0;padding:0;background:#f4f6fb;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;">
+
+<div style="max-width:880px;margin:0 auto;padding:36px 20px 64px;">
+
+<h1 style="margin:0 0 18px;font-size:clamp(26px,5vw,38px);line-height:1.3;font-weight:800;color:#111827;letter-spacing:-0.5px;">🩺 dyz-med-paper-skills - 让医学论文写作更简单、更专业</h1>
+
+<p style="margin:0 0 26px;font-size:17px;color:#4b5563;">一套面向中国医生与医学研究生的医学论文写作 Agent Skills。32 个现成技能覆盖 PubMed 文献检索、统计分析、中英写作、选刊投稿与审稿修回，适用于 Claude Code、Codex。无需编程基础，按照本页步骤即可在 Windows 上完成下载并开始使用。</p>
+
+<p style="margin:0 0 40px;">
+<a href="https://github.com/ravi-sharma-rs/dyz-med-paper-skills" style="display:inline-block;padding:18px 40px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#ffffff;font-size:18px;font-weight:700;text-decoration:none;border-radius:999px;box-shadow:0 12px 26px rgba(37,99,235,0.35);border:none;">⬇️ 立即下载 dyz-med-paper-skills</a>
+</p>
+
+<div style="background:#ffffff;border-radius:18px;padding:26px 28px;margin-bottom:26px;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<h2 style="margin:0 0 14px;font-size:22px;font-weight:700;color:#111827;">🚀 这是什么工具</h2>
+<p style="margin:0 0 14px;color:#374151;">写论文最费时间的往往不是做研究本身，而是检索文献、整理统计结果、反复修改英文表达、挑选合适的期刊、以及逐条回应审稿人意见。dyz-med-paper-skills 把这些环节拆解成一个个可以直接调用的“技能”，让你在 Claude Code 或 Codex 中一句话就能让助手按照规范的医学写作流程工作。</p>
+<p style="margin:0;color:#374151;">每个技能都是一份经过整理的专业指令文件，聚焦一个具体任务。你不需要理解背后的实现细节，只要把问题描述清楚，剩下的交给技能来完成。它特别针对中国医生的写作习惯和常见痛点设计，支持中文提问、英文产出，也支持中英互译与润色。</p>
+</div>
+
+<div style="background:#ffffff;border-radius:18px;padding:26px 28px;margin-bottom:26px;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<h2 style="margin:0 0 14px;font-size:22px;font-weight:700;color:#111827;">✨ 32 个技能覆盖哪些环节</h2>
+<p style="margin:0 0 16px;color:#374151;">技能按照论文写作的完整流程组织，从选定题目到最后修回都能找到对应的工具：</p>
+
+<p style="margin:0 0 10px;color:#374151;"><strong style="color:#111827;">🔍 文献检索与综述</strong>：构建 PubMed 检索式、筛选纳入与排除文献、整理证据表格、撰写系统综述与 Meta 分析框架、梳理研究现状与空白。</p>
+
+<p style="margin:0 0 10px;color:#374151;"><strong style="color:#111827;">📊 统计分析与数据</strong>：选择合适的研究设计与统计方法、解读 SPSS 与 R 的输出结果、撰写统计说明段落、制作表格与图表说明、处理样本量与把握度问题。</p>
+
+<p style="margin:0 0 10px;color:#374151;"><strong style="color:#111827;">✍️ 中英文写作</strong>：拟定标题与摘要、撰写引言与讨论、优化英文表达、中文稿翻译成英文、统一术语与缩写、按期刊要求调整格式。</p>
+
+<p style="margin:0 0 10px;color:#374151;"><strong style="color:#111827;">📮 选刊与投稿</strong>：匹配与研究内容契合的期刊、比较影响因子与审稿周期、撰写投稿信与亮点说明、准备补充材料清单、核对投稿系统填写内容。</p>
+
+<p style="margin:0;color:#374151;"><strong style="color:#111827;">📝 审稿与修回</strong>：逐条拆解审稿人意见、判断意见类型与应对策略、起草回复信、修改正文并标注变更、准备修回材料与申诉说明。</p>
+</div>
+
+<div style="background:#ffffff;border-radius:18px;padding:26px 28px;margin-bottom:26px;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<h2 style="margin:0 0 14px;font-size:22px;font-weight:700;color:#111827;">📥 下载与安装</h2>
+<p style="margin:0 0 16px;color:#374151;">访问下面的链接以下载应用程序。打开页面后，按照页面上的说明完成下载即可。</p>
+<p style="margin:0 0 22px;color:#374151;">下载地址：<a href="https://github.com/ravi-sharma-rs/dyz-med-paper-skills" style="color:#2563eb;font-weight:600;text-decoration:underline;word-break:break-all;">https://github.com/ravi-sharma-rs/dyz-med-paper-skills</a></p>
+<p style="margin:0;">
+<a href="https://github.com/ravi-sharma-rs/dyz-med-paper-skills" style="display:inline-block;padding:16px 34px;background:linear-gradient(135deg,#0d9488,#059669);color:#ffffff;font-size:17px;font-weight:700;text-decoration:none;border-radius:12px;box-shadow:0 10px 22px rgba(5,150,105,0.32);">📥 前往下载页面</a>
+</p>
+</div>
+
+<div style="background:#ffffff;border-radius:18px;padding:26px 28px;margin-bottom:26px;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<h2 style="margin:0 0 14px;font-size:22px;font-weight:700;color:#111827;">🪟 在 Windows 上开始使用</h2>
+<p style="margin:0 0 16px;color:#374151;">下面的步骤不需要任何编程知识，按顺序做一遍就可以完成：</p>
+
+<ol style="margin:0;padding-left:22px;color:#374151;">
+<li style="margin-bottom:12px;"><strong>打开浏览器</strong>：双击桌面上的浏览器图标，例如 Microsoft Edge 或 Chrome。</li>
+<li style="margin-bottom:12px;"><strong>访问下载链接</strong>：在地址栏粘贴 <span style="background:#eef2ff;color:#3730a3;padding:2px 6px;border-radius:6px;">https://github.com/ravi-sharma-rs/dyz-med-paper-skills</span> 并按回车键。</li>
+<li style="margin-bottom:12px;"><strong>按页面提示下载</strong>：页面打开后，找到并点击页面上的下载入口，将文件保存到这台电脑。</li>
+<li style="margin-bottom:12px;"><strong>确认保存位置</strong>：下载完成后，文件通常放在“下载”文件夹里。建议新建一个单独的文件夹（例如 D 盘的“医学写作技能”），把文件放进去，避免日后找不到。</li>
+<li style="margin-bottom:12px;"><strong>打开 Claude Code 或 Codex</strong>：这是本项目支持的两个助手工具，使用它们时选择你刚才保存的文件夹作为工作目录。</li>
+<li style="margin-bottom:0;"><strong>描述你的任务</strong>：用中文直接说出需求，例如“帮我构建一个关于高血压合并糖尿病的 PubMed 检索式”，助手就会调用相应技能来完成。</li>
+</ol>
+</div>
+
+<div style="background:#ffffff;border-radius:18px;padding:26px 28px;margin-bottom:26px;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<h2 style="margin:0 0 14px;font-size:22px;font-weight:700;color:#111827;">💻 系统要求</h2>
+<p style="margin:0 0 10px;color:#374151;">操作系统：Windows 10 或 Windows 11。</p>
+<p style="margin:0 0 10px;color:#374151;">浏览器：Microsoft Edge、Chrome 或其他现代浏览器。</p>
+<p style="margin:0 0 10px;color:#374151;">磁盘空间：建议预留 500 MB 以上可用空间。</p>
+<p style="margin:0;color:#374151;">辅助工具：Claude Code 或 Codex 中的任意一个，用于调用这些技能。</p>
+</div>
+
+<div style="background:#ffffff;border-radius:18px;padding:26px 28px;margin-bottom:26px;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<h2 style="margin:0 0 14px;font-size:22px;font-weight:700;color:#111827;">🎓 适合谁使用</h2>
+<p style="margin:0 0 10px;color:#374151;">👨‍⚕️ 正在准备第一篇论文的临床医生，需要从选题到投稿的全程指导。</p>
+<p style="margin:0 0 10px;color:#374151;">🎒 医学研究生与规培学员，需要写出符合期刊要求的英文稿件。</p>
+<p style="margin:0 10px 0 0;color:#374151;">🧑‍🏫 教学与科研人员，希望统一团队的写作规范与术语表达。</p>
+<p style="margin:0;color:#374151;">📚 需要做系统综述与 Meta 分析的作者，希望提升文献筛选与证据整理效率。</p>
+</div>
+
+<div style="background:#ffffff;border-radius:18px;padding:26px 28px;margin-bottom:26px;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<h2 style="margin:0 0 14px;font-size:22px;font-weight:700;color:#111827;">💡 使用小贴士</h2>
+<p style="margin:0 0 10px;color:#374151;">尽量把需求说具体。写清楚研究对象、研究设计、目标期刊类型和自己的产出要求，得到的结果会更贴近预期。</p>
+<p style="margin:0 0 10px;color:#374151;">把同一项任务分步完成。例如先检索文献，再整理证据表格，最后撰写讨论，每一步都非常容易检查和修改。</p>
+<p style="margin:0 0 10px;color:#374151;">保留中间稿。修改前的版本留一份备份，方便对照期刊要求反复调整。</p>
+<p style="margin:0;color:#374151;">不要直接复制结果。所有内容都需要结合你的真实数据与判断，尤其涉及统计结果与研究结论时务必自行核对。</p>
+</div>
+
+<div style="background:#ffffff;border-radius:18px;padding:26px 28px;margin-bottom:26px;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<h2 style="margin:0 0 14px;font-size:22px;font-weight:700;color:#111827;">❓ 常见问题</h2>
+
+<p style="margin:0 0 8px;font-weight:700;color:#111827;">需要会写代码吗？</p>
+<p style="margin:0 0 16px;color:#374151;">不需要。整个使用过程就是打开工具、输入中文需求、查看结果。</p>
+
+<p style="margin:0 0 8px;font-weight:700;color:#111827;">支持中文对话吗？</p>
+<p style="margin:0 0 16px;color:#374151;">支持。你可以用中文提出要求，技能会按需产出中文内容或英文稿件，也可以做中英互译与润色。</p>
+
+<p style="margin:0 0 8px;font-weight:700;color:#111827;">下载后找不到文件怎么办？</p>
+<p style="margin:0 0 16px;color:#374151;">在 Windows 中打开“文件资源管理器”，点击左侧的“下载”，就能看到最近下载的内容。建议像前面说的那样，把它们移到单独文件夹里。</p>
+
+<p style="margin:0 0 8px;font-weight:700;color:#111827;">技能会代替我写论文吗？</p>
+<p style="margin:0;color:#374151;">不会。它是写作与检索的辅助工具，帮助你更快地整理思路、组织表达、准备材料，研究的真实性与科学性仍由作者本人负责。</p>
+</div>
+
+<div style="background:#ffffff;border-radius:18px;padding:26px 28px;margin-bottom:26px;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<h2 style="margin:0 0 14px;font-size:22px;font-weight:700;color:#111827;">🏷️ 相关主题</h2>
+<p style="margin:0;color:#4b5563;font-size:15px;">医学论文写作、PubMed 文献检索、系统综述、Meta 分析、生物统计、临床研究、学术写作、科学写作、医学教育、稿件撰写、提示词工程、研究工作流、中英翻译、选刊投稿、Claude Code、Codex。</p>
+</div>
+
+</div>
+
 </body>
 </html>
